@@ -1,0 +1,45 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <p>PDF Viewer using Aspose.PDF for JavaScript</p>
+  </header>
+  
+  <main class="app-main">
+    <div class="controls">
+      <div class="url-input">
+        <label for="pdfUrl">PDF URL:</label>
+        <input 
+          type="text" 
+          id="pdfUrl" 
+          [(ngModel)]="pdfUrl" 
+          placeholder="Enter PDF URL"
+          style="width: 300px; margin-right: 10px;">
+        <button (click)="pdfUrl = pdfUrl">Load URL</button>
+      </div>
+      
+      <div class="file-upload">
+        <label for="pdfFile">Or upload PDF:</label>
+        <input 
+          type="file" 
+          id="pdfFile" 
+          accept=".pdf,application/pdf"
+          (change)="onFileSelected($event)">
+      </div>
+    </div>
+    
+    <!-- PDF Viewer Component -->
+    <div class="pdf-viewer-wrapper">
+      <app-pdf-viewer
+        [pdfUrl]="pdfUrl"
+        [pdfData]="pdfData"
+        [height]="'700px'"
+        [width]="'100%'"
+        [showToolbar]="true">
+      </app-pdf-viewer>
+    </div>
+  </main>
+  
+  <footer class="app-footer">
+    <p>Powered by Aspose.PDF for JavaScript & Angular</p>
+  </footer>
+</div>

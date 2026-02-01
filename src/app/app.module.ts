@@ -1,18 +1,15 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
-
 import { AppComponent } from './app.component';
-import { PdfViewerComponent } from './shared/components/pdf-viewer/pdf-viewer.component';
+import { SharedModule } from './shared/shared.module';  // Add this import
 
 @NgModule({
   declarations: [
-    AppComponent,
-    PdfViewerComponent
+    AppComponent
   ],
   imports: [
     BrowserModule,
-    FormsModule
+    SharedModule  // Add this line
   ],
   providers: [],
   bootstrap: [AppComponent]

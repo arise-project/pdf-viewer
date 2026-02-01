@@ -1,0 +1,62 @@
+<div class="pdf-viewer-container" [style.width]="width" [style.height]="height">
+  
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading PDF...</p>
+  </div>
+  
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+    <button (click)="reload()" class="reload-btn">Retry</button>
+  </div>
+  
+  <!-- PDF Content -->
+  <div *ngIf="!isLoading && !error" class="pdf-content">
+    
+    <!-- Toolbar -->
+    <div *ngIf="showToolbar" class="pdf-toolbar">
+      <div class="toolbar-left">
+        <button (click)="prevPage()" [disabled]="currentPage <= 1" class="toolbar-btn">
+          ◀ Previous
+        </button>
+        <span class="page-info">
+          Page <input type="number" 
+                 [value]="currentPage" 
+                 (change)="goToPage($event.target.value)"
+                 min="1" 
+                 [max]="pageCount"
+                 class="page-input"> of {{ pageCount }}
+        </span>
+        <button (click)="nextPage()" [disabled]="currentPage >= pageCount" class="toolbar-btn">
+          Next ▶
+        </button>
+      </div>
+      <div class="toolbar-right">
+        <button (click)="reload()" class="toolbar-btn">🔄 Reload</button>
+      </div>
+    </div>
+    
+    <!-- PDF Container -->
+    <div #pdfContainer class="pdf-render-area"></div>
+    
+    <!-- PDF Info Display -->
+    <div *ngIf="pdfInfo" class="pdf-metadata">
+      <div class="metadata-item" *ngIf="pdfInfo.title">
+        <strong>Title:</strong> {{ pdfInfo.title }}
+      </div>
+      <div class="metadata-item" *ngIf="pdfInfo.author">
+        <strong>Author:</strong> {{ pdfInfo.author }}
+      </div>
+      <div class="metadata-item" *ngIf="pdfInfo.subject">
+        <strong>Subject:</strong> {{ pdfInfo.subject }}
+      </div>
+      <div class="metadata-item">
+        <strong>Pages:</strong> {{ pdfInfo.pageCount }}
+      </div>
+    </div>
+    
+  </div>
+</div>
