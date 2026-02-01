@@ -42,7 +42,7 @@
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "tsconfig.app.json",
+            "tsConfig": "tsconfig.json",
             "assets": [
               "src/favicon.ico",
               "src/assets"
@@ -133,7 +133,7 @@
           "builder": "@angular-devkit/build-angular:tslint",
           "options": {
             "tsConfig": [
-              "tsconfig.app.json",
+              "tsconfig.json",
               "tsconfig.spec.json",
               "e2e/tsconfig.json"
             ],
@@ -145,5 +145,8 @@
       }
     }
   },
-  "defaultProject": "aspose-pdf-demo"
+  "defaultProject": "aspose-pdf-demo",
+  "cli": {
+    "analytics": "24bee2d0-d26d-4d9c-bc7e-088513d7c69e"
+  }
 }
